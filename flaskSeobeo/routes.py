@@ -19,10 +19,6 @@ def ru_redirect():
 def ru():
     return render_template("ru.html")
 
-@app.route("/en")
-def en():
-    return render_template("en.html")
-
 @app.route("/login")
 def login():
     redirect_uri = 'https://alexmashkovich.pythonanywhere.com/authorize'
