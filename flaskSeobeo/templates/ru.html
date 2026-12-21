@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Машкович Алекс</title>
+    <link href="{{ url_for('static', filename='bootstrap/bootstrap.min.css') }}" rel="stylesheet">
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c5b94a66561441bda0a3581089a2d7bc"}'></script><!-- End Cloudflare Web Analytics -->
+  </head>
+  <body>
+    <script src="../bootstrap/bootstrap.bundle.min.js"></script>
+    <div class="container-md p-5">
+      <div class="container p-5 pt-3 mt-4 bg-primary text-bg-primary rounded">
+        <div class="d-flex justify-content-end pb-3">
+          <a href="{{ url_for('en') }}">
+            <button class="btn btn-info">English</button>
+          </a>
+        </div>
+        <div class="row align-items-center justify-items-center">
+          <div class="col-md-3">
+            <img src="{{ url_for('static', filename='assets/selfie_flipped.JPG') }}" class="img-thumbnail">
+          </div>
+          <div class="col-md-9">
+            <h1 class="text-primary-emphasis display-1">Машкович Алекс</h1>
+            <div>
+              <a href="#bio" target="_self">
+                <button class="btn btn-light">Краткое описание</button>
+              </a>
+              <a href="#projects" target="_self">
+                <button class="btn btn-light">Проекты</button>
+              </a>
+              <a href="#contact-info" target="_self">
+                <button class="btn btn-light">Контакты</button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card mt-4 p-2 bg-secondary text-dark rounded" id="bio">
+        <h5 class="card-header">Краткое описание</h5>
+        <p class="card-body text-dark">С рождения живу в Санкт-Петербурге. На данный момент обучаюсь на 2-м курсе бакалавриата направления &laquo;Программная Инженерия&raquo; на Математико-механическом факультете СПбГУ.</p>
+        <div class="d-flex flex-row flex-wrap ms-2 mb-2 me-2 align-items-stretch">
+            <div class="card col-sm-12 col-md-6 col-xl-4 p-1 mb-1 border-info text-bg-light rounded" id="bio">
+              <h5 class="card-header">Профессиональные интересы</h5>
+              <div class="card-body">
+                <p class="card-text">Больше всего я интересуюсь системным программированием.</p>
+              </div>
+          </div>
+            <div class="card col-sm-12 col-md-6 col-xl-4 p-1 mb-1 border-info text-bg-light rounded" id="bio">
+              <h5 class="card-header">Креативные интересы</h5>
+              <div class="card-body">
+                <ul>
+                <li>
+                  <p class="card-text">Я непрофессионально занимаюсь музыкой &mdash; композицией и игрой на музыкальных инструментах (в основном на балалайке). На данный момент моя музыкальная деятельность практически полностью состоит из игры на балалайке (и не только) в <a href="https://vk.ru/club289303" target="_blank">Оркестре русских народных инструментов СПбГУ</a>.</p>
+                </li>
+                <!--<li>
+                  <p class="card-text">Также я непрофессионально занимаюсь фотографией, иногда даже хорошие снимки получаются. Я их не распространяю.</p>
+                </li> -->
+              </ul>
+            </div>
+          </div>
+            <!--<div class="card col-sm-12 col-md-12 col-xl-4 p-1 mb-1 border-info text-bg-light rounded" id="bio">
+              <h5 class="card-header">Иные интересы</h5>
+              <div class="card-body">
+                <ul>
+                <li>
+                  <p class="card-text">Мне нравится оптимизировать маршруты на общественном транспорте. Я замеряю время, сравниваю маршруты, высчитываю идеальные пересадки, и, самое главное, бегаю. Много бегаю.</p>
+                </li>
+                <li>
+                  <p class="card-text">Иногда я рисую.</p>
+                </li>
+              </ul>
+            </div>
+          </div>-->
+        </div>
+      </div>
+
+      <div class="card mt-4 p-2  bg-secondary text-bg-secondary rounded" id="projects">
+        <h4 class="card-header">Проекты</h4>
+        <div class="d-flex flex-row flex-wrap ms-2 mb-2 me-2 align-items-stretch">
+          <div class="card col-sm-12 col-md-6 col-xl-4 p-1 mb-1 border-info text-bg-light rounded" id="bio">
+              <p class="card-header">Учебная практика, 2 семестр</p>
+              <div class="card-body">
+                <h5 class="card-title">Сравнение оптимизирующих компиляторов</h5>
+                <h6 class="card-subtitle">На основе кода из PC Tech Journal, 1988</h6>
+                <p class="card-text">Произведён сравнительный анализ оптимизаций компиляторов GCC, Clang и CompCert.</p>
+                <div class="d-flex flex-row justify-content-end">
+                  <a href="https://github.com/AlexeyMashkovichUniWork/2SemesterPracticalTraining" target="_blank"><button class="btn btn-success">Система сборки</button></a>
+                  <button class="btn btn-success" disabled data-bs-toggle="tooltip" data-bs-placement="top"  title="На данный момент хостинг PDF не работает. Просьба попробовать позже">Отчёт</button>
+                </div>
+              </div>
+          </div>
+          <div class="card col-sm-12 col-md-6 col-xl-4 p-1 mb-1 border-info text-bg-light rounded" id="bio">
+              <p class="card-header">Веб-разработка</p>
+              <div class="card-body">
+                <h5 class="card-title">Запись хода презентаций</h5>
+                <h6 class="card-subtitle">Прямо в вашем веб-браузере</h6>
+                <div class="d-flex flex-row justify-content-end">
+                  <a href="{{ url_for('recordings') }}"><button class="btn btn-success">Поехали!</button></a>
+                </div>
+              </div>
+          </div>
+          <div class="card col-sm-12 col-md-6 col-xl-4 p-1 mb-1 border-info text-bg-light rounded" id="bio">
+              <p class="card-header">Учебная практика, 3 семестр</p>
+              <div class="card-body">
+                <h5 class="card-title">Coming soon...</h5>
+              </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-4 p-2  bg-secondary text-bg-secondary rounded" id="contact-info">
+        <h4 class="card-header">Контакты</h4>
+        <div class="d-flex flex-row flex-wrap ms-2 mb-2 me-2 align-items-stretch">
+          <div class="card col-sm-12 col-md-6 col-xl-4 p-1 mb-1 border-info text-bg-light rounded" id="bio">
+              <p class="card-header">Предпочтительное место общения</p>
+              <div class="card-body">
+                <h5 class="card-title">Telegram</h5>
+                <p class="card-text">Никнейм: <kbd style="user-select: all">@&NoBreak;alexmashkovich</kbd></p>
+                <div class="d-flex flex-row justify-content-end">
+                  <a href="https://t.me/alexmashkovich" target="_blank"><button class="btn btn-success">Или нажмите сюда</button></a>
+                </div>
+              </div>
+          </div>
+          <div class="card col-sm-12 col-md-6 col-xl-4 p-1 mb-1 border-info text-bg-light rounded" id="bio">
+              <p class="card-header">Место моей активности</p>
+              <div class="card-body">
+                <h5 class="card-title">GitHub</h5>
+                <p class="card-text">Никнейм: <kbd style="user-select: all">AlexeyMashkovichUniWork</kbd></p>
+                <div class="d-flex flex-row justify-content-end">
+                  <a href="https://github.com/AlexeyMashkovichUniWork" target="_blank"><button class="btn btn-success">Или нажмите сюда</button></a>
+                </div>
+              </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-center pt-3">&copy; 2026 Машкович Алекс.</p>
+    </div>
+  </body>
+</html>

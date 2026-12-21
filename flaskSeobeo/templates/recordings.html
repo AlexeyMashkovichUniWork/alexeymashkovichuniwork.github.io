@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ваши записи</title>
+    <link href="{{ url_for('static', filename='bootstrap/bootstrap.min.css') }}" rel="stylesheet">
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c5b94a66561441bda0a3581089a2d7bc"}'></script><!-- End Cloudflare Web Analytics -->
+  </head>
+  <body>
+    <script src="../bootstrap/bootstrap.bundle.min.js"></script>
+    <div class="container-md p-5">
+      <div class="container p-5 pt-3 mt-4 bg-primary text-bg-primary rounded">
+        <div class="d-flex justify-content-between text-bottom pb-3">
+          <h1 class="text-primary-emphasis">Ваши записи</h1>
+          <div>
+            <h4>{{ username }}</h4>
+            <img src="{{ avatar_url }}" class="img-thumbnail">
+            <a href="{{ url_for('logout')}}"><button class="btn btn-danger">Выйти</button></a>
+          </div>
+        </div>
+      </div>
+
+      {% if recordings|count > 0 %}
+
+      {% for item in recordings %}
+
+      <div class="card mt-4 p-2 border-secondary text-dark rounded">
+        <h5 class="card-header">{{ item.name }}</h5>
+          <div class="card-body">
+            <p class="card-text">{{ item.events|count }} событий</p>
+            <div class="d-flex flex-row justify-content-end">
+              <a href="{{ url_for('download_transcript', rec_id=item.id)}}" target="_blank"><button class="btn btn-success">Скачать транскрипт</button></a>
+            </div>
+          </div>
+      </div>
+
+      {% endfor %}
+
+      {% else %}
+
+      <div class="d-flex flex-row justify-content-center p-2"><h6>На данный момент у Вас нет записей.</h6></div>
+
+      {% endif %}
+
+      <form method="post">
+        <div class="card mt-4 p-2 border-secondary text-dark rounded">
+          <h5 class="card-header">Начать новую запись</h5>
+            <div class="card-body">
+              <label for="name" class="card-text">Название записи:</label>
+              <input type="text" id="name" name="name">
+
+              <div class="d-flex flex-row justify-content-end">
+                <input type="Submit" class="btn btn-success" value="Поехали!">
+              </div>
+            </div>
+        </div>
+      </form>
+
+    </div>
+  </body>
+
+</html>
