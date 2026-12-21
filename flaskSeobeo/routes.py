@@ -61,7 +61,9 @@ def event_recorder():
 	if not active_recordings:
 		return redirect(url_for('recordings'))
 
-	return render_template("event.html", recording_name=active_recordings[-1].name)
+	return render_template("event.html", recording_name=active_recordings[-1].name,
+			avatar_url=user_get_avatar_url(),
+			username=current_user.login)
 
 @app.route("/event", methods = ['POST'])
 @login_required
