@@ -25,7 +25,7 @@ def en():
 
 @app.route("/login")
 def login():
-    redirect_uri = url_for('authorize')
+    redirect_uri = 'https://alexmashkovich.pythonanywhere.com/authorize'
     return oauth.yandex.authorize_redirect(redirect_uri)
 
 @app.route("/authorize")
