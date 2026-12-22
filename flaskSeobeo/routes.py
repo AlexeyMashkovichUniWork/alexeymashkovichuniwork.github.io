@@ -34,7 +34,9 @@ def authorize():
     return redirect(url_for('recordings'))
 
 @app.route("/logout")
+@login_required
 def logout():
+	finish_recording()
 	user_logout()
 	return redirect(url_for('ru'))
 
