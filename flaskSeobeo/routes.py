@@ -2,7 +2,7 @@ from flaskSeobeo import app
 from flaskSeobeo.oauth import oauth
 from flaskSeobeo.database import db
 from flaskSeobeo.login import login_manager, user_authorize, user_logout, user_get_avatar_url
-from flaskSeobeo.recording import start_recording, add_event, finish_recording, get_active_recordings, get_recording_data
+from flaskSeobeo.recording import start_recording, add_event, finish_recording, get_active_recordings, get_recording_file, get_recording_list
 from io import BytesIO
 from flask import render_template, request, redirect, url_for, send_file
 from flask_login import login_required, current_user
@@ -63,7 +63,10 @@ def event_recorder():
 	if not active_recordings:
 		return redirect(url_for('recordings'))
 
-	return render_template("event.html", recording_name=active_recordings[-1].name,
+	return render_template("event.html",
+			recording_name=active_recordings[-1].name,
+			base_timestamp=active_recordings[-1].start_time,
+			event_list=get_recording_list(),
 			avatar_url=user_get_avatar_url(),
 			username=current_user.login)
 
@@ -87,7 +90,5 @@ def finish():
 @app.route('/transcript/<rec_id>')
 @login_required
 def download_transcript(rec_id):
-	recData, recName = get_recording_data(rec_id)
-	if not (recData):
-		return str(recData)
+	recData, recName = get_recording_file(rec_id)
 	return send_file(BytesIO(bytes(recData, encoding='utf-8')), download_name=f"{recName}_transcript.txt", as_attachment=True)
